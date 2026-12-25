@@ -1,0 +1,6 @@
+.DS_Store
+# local source documents, not part of the site
+Profile.pdf
+Jay_B_Resume*.pdf
+# local test-tool data
+.reticle/

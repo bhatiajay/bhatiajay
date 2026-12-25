@@ -1,471 +1,327 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jay Bhatia - Personal website</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jay Bhatia</title>
+<meta name="description" content="Jay Bhatia studies computer science at Carnegie Mellon and builds machine learning tools, from disease-risk prediction to lecture summarization. Looking for summer 2027 SWE and machine learning internships.">
+<link rel="canonical" href="https://www.bhatiajay.com/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.bhatiajay.com/">
+<meta property="og:title" content="Jay Bhatia">
+<meta property="og:description" content="CS @ Carnegie Mellon. I build machine learning tools, from disease-risk prediction to lecture summarization. Looking for summer 2027 SWE and machine learning internships.">
+<meta property="og:image" content="https://www.bhatiajay.com/assets/images/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="628">
+<meta property="og:image:alt" content="jay bhatia's terminal-style home page">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script>
+  (function () {
+    // 404.html sends paths like /projects here as /?p=projects; put the path back.
+    var p = new URLSearchParams(location.search).get('p');
+    if (p !== null) { try { history.replaceState(null, '', '/' + p.replace(/^\/+/, '') + location.hash); } catch (e) {} }
+    var t; try { t = localStorage.getItem('theme'); } catch (e) {}
+    if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    document.documentElement.dataset.theme = t;
+    document.documentElement.className = 'js';
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
-<body class="dark-theme"> 
+<body>
 
-    <header>
-        <nav>
-            <div class="nav-left">
-                <a href="#home" class="nav-name">Jay Bhatia</a>
-            </div>
-            
-            <div class="nav-right-links">
-                <ul>
-                    <li><a href="#about">About</a></li>
-                    <li><a href="#education">Education</a></li>
-                    <li><a href="#experience">Experience</a></li>
-                    <li><a href="#projects">Projects</a></li>
-                    <li><a href="#activities">Activities</a></li>
-                    <li><a href="#skills">Skills</a></li>
-                    <li><a href="#awards">Awards</a></li>
-                    <li><a href="#gallery">Gallery</a></li>
-                    <li><a href="#hobbies">Hobbies</a></li>
-                </ul>
-            </div>
-            
-            <button id="theme-toggle" class="theme-toggle-btn">
-                <i class="fas fa-moon"></i> 
-            </button>
+<header class="top">
+  <span class="title"><span class="ps">jay@bhatiajay</span>:<span class="path">~</span></span>
+  <a class="toplink" href="https://github.com/bhatiajay" target="_blank" rel="noopener">github</a>
+  <a class="toplink" href="https://www.linkedin.com/in/jaybhatiaus" target="_blank" rel="noopener">linkedin</a>
+  <a class="toplink resume" href="assets/files/JayBhatiaResume.pdf" target="_blank" rel="noopener">resume.pdf</a>
+  <button class="theme" id="theme" type="button" aria-label="Switch to light theme">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg>
+  </button>
+</header>
+
+<main id="term">
+  <section class="intro" id="intro">
+    <h1 class="name">jay bhatia<span class="cur" aria-hidden="true"></span></h1>
+    <div class="intro-grid">
+      <div>
+        <p class="echo"><span class="ps">jay@bhatiajay:~$</span> <span class="typed">whoami</span></p>
+        <div class="hello step">
+          <p>cs @ carnegie mellon.</p>
+          <p>i build machine learning tools, from disease-risk prediction to lecture summarization.</p>
+          <p>looking for summer 2027 swe/machine learning internships.</p>
+        </div>
+      </div>
+      <div>
+        <p class="echo step"><span class="ps">jay@bhatiajay:~$</span> <span class="typed">ls</span></p>
+        <nav class="menu step" aria-label="Sections">
+          <a href="#about" data-run="about">about/</a>
+          <a href="#experience" data-run="experience">experience/</a>
+          <a href="#projects" data-run="projects">projects/</a>
+          <a href="#awards" data-run="awards">awards/</a>
+          <a href="#education" data-run="education">education/</a>
+          <a href="#leadership" data-run="leadership">leadership/</a>
+          <a href="#skills" data-run="skills">skills/</a>
+          <a href="#life" data-run="life">life/</a>
+          <a class="file" href="#contact" data-run="contact">contact</a>
+          <a class="file" href="assets/files/JayBhatiaResume.pdf" data-run="resume">resume.pdf</a>
         </nav>
-    </header>
+        <p class="hint step">click a section or type its name below. try <a href="#help" data-run="help">help</a>, or <a href="#all" data-run="all">all</a> to print everything.</p>
+      </div>
+    </div>
+  </section>
 
-    <main>
-        <section id="home" class="full-screen-section">
-            
-            <img src="assets/images/profilePicFromProm.png" alt="Jay Bhatia" class="profile-pic">
-            
-            <h1>Jay Bhatia</h1>
-            <p class="home-description">
-                High school senior dedicated to the intersection of technology and healthcare, focusing on how computational problem-solving and machine learning can solve real-world medical issues.
-            </p>
-            
-            <div class="contact-info-line">
-                <span class="contact-item"><i class="fas fa-map-marker-alt"></i> North Attleborough, MA</span>
-                <span class="contact-item"><i class="fas fa-phone"></i> (508) 699-1968</span>
-                <span class="contact-item"><i class="fas fa-envelope"></i> bhatiajdb@gmail.com</span>
-            </div>
-            
-            <div class="social-links-line">
-                <span class="social-item">
-                    <a href="https://www.linkedin.com/in/jaybhatiaus" target="_blank"><i class="fab fa-linkedin"></i></a>
-                </span>
-                <span class="social-item">
-                    <a href="https://github.com/bhatiajay" target="_blank"><i class="fab fa-github"></i></a>
-                </span>
-                <span class="social-item">
-                    <a href="https://www.instagram.com/jayd.bh" target="_blank"><i class="fab fa-instagram"></i></a>
-                </span>
-            </div>
+  <div id="out"></div>
 
-            <div class="cta-links-line">
-                <a href="assets/files/JayBhatiaResume.pdf" download class="primary-button">
-                    <i class="fas fa-file-download"></i> Download Resume (PDF)
-                </a>
-                <a href="mailto:bhatiajdb@gmail.com" class="secondary-button">
-                    <i class="fas fa-envelope"></i> Contact Me
-                </a>
-            </div>
-        </section>
+  <form class="prompt" id="prompt" autocomplete="off">
+    <label class="ps" for="cmd">jay@bhatiajay:~$</label>
+    <input id="cmd" name="cmd" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-describedby="cmd-hint">
+    <span class="sr-only" id="cmd-hint">Type a section name such as projects, or help, then press Enter.</span>
+  </form>
+  <p class="sr-only" role="status" id="status"></p>
 
-        <section id="about">
-            <h2>About Me</h2>
-            <div class="about-card">
-                <p>
-                    As a motivated and hard-working high school student, I am passionate about leveraging technology to solve real-world problems. My primary areas of interest include computer science, machine learning, data analytics, neuroscience, economics and business development. 
-                </p>
-                <p>
-                    In my high school years I have enjoyed being a part of wide ranging activities: business with DECA, engineering, math and robotics with clubs, courtroom arguments in Mock Trials and more. 
-                </p>
-                <p>
-                    I consider myself a student of machine learning and neural networks, a self acquired interest. I believe that we have yet to discover what Artificial Intelligence is capable of.  If used ethically and constructively, it has the potential of accelerating the discovery and cure of diseases, driving automation to a new level across industries and redefining human productivity and creativity. I want to be a part of this profound transformation. Whether I'm managing logistics as a hospital volunteer or suggesting process improvements as an Operations Intern, I am looking for opportunities to commit myself to the pursuit of building something lasting and impactful. Once built, I would like to scale it so maximum people benefit from it. 
-                </p>
-                <p>
-                    When I am not in school or playing Soccer/Volleyball, I relax myself by playing guitar or piano.  
-                </p>
-            </div>
-        </section>
+  <!-- Section content. Without JavaScript this shows as a plain page; with it, the shell prints these on demand. -->
+  <div id="store">
 
-        <section id="education">
-            <h2>Education</h2>
-            <div class="education-content">
-                
-                <div class="education-item">
-                    <p>
-                        <span class="bold-text">Foxborough Regional Charter School</span>
-                    </p>
-                    <p class="experience-date">2022 - Present</p>
-                    
-                    <p>
-                        <span class="bold-text">SAT: </span><span class="highlight-score">1540 / 1600</span> 
-                        <span class="score-detail" style="color: inherit; font-style: normal;">
-                            (Math: <span class="highlight-score" style="font-weight: normal;">800/800</span>, English: <span class="highlight-score" style="font-weight: normal;">740/800</span>)
-                        </span>
-                    </p>
-                    <p>
-                        <span class="bold-text">GPA: </span><span class="highlight-score">4.91</span> <span class="score-detail">(weighted on 4.3 scale)</span>
-                    </p>
-                    
-                    <p class="bold-text" style="margin-bottom: 0;">AP / Dual Enrollment Courses</p>
-                    
-                    <div class="courses-grid" style="margin-top: -10px;">
-                        
-                        <div>
-                            <p class="bold-text">Completed:</p>
-                            <p class="experience-date">2022 - 2025</p>
-                            <ul id="completed-courses">
-                                <li>AP Calculus BC <span class="highlight-score" style="font-style: italic; font-weight: normal;">(Scored 5)</span></li>
-                                <li>AP Computer Science: A <span class="highlight-score" style="font-style: italic; font-weight: normal;">(Scored 5)</span></li>
-                                <li>AP Physics C: Mechanics <span class="highlight-score" style="font-style: italic; font-weight: normal;">(Scored 5)</span></li>
-                                <li>AP Psychology <span class="highlight-score" style="font-style: italic; font-weight: normal;">(Scored 3)</span></li>
-                                <li>AP Microeconomics <span class="highlight-score" style="font-style: italic; font-weight: normal;">(Scored 5)</span></li>
-                                <li>AP Macroeconomics <span class="highlight-score" style="font-style: italic; font-weight: normal;">(Scored 5)</span></li>
-                                <li>AP Statistics <span class="highlight-score" style="font-style: italic; font-weight: normal;">(Scored 4)</span></li>
-                                <li>AP Government & Politics <span class="highlight-score" style="font-style: italic; font-weight: normal;">(Scored 5)</span></li>
-                                <li>AP Spanish Language & Culture <span class="highlight-score" style="font-style: italic; font-weight: normal;">(Scored 4)</span></li>
-                            </ul>
-                        </div>
+    <section id="about" data-cmd="about">
+      <h2>about</h2>
+      <div class="fetch">
+        <pre class="logo" aria-hidden="true"> __
+ \ \
+  \ \
+  / /
+ /_/  <span>_______</span>
+     <span>|_______|</span></pre>
+        <div>
+          <p class="fetch-id"><span class="ps">jay</span>@<span class="ps">bhatiajay</span></p>
+          <p class="fetch-rule">-------------</p>
+          <dl class="kv">
+            <dt>role</dt><dd>CS student</dd>
+            <dt>school</dt><dd>Carnegie Mellon University</dd>
+            <dt>class</dt><dd>2030</dd>
+            <dt>location</dt><dd>Pittsburgh, PA</dd>
+            <dt>interests</dt><dd>machine learning, algorithms, computational biology, finance</dd>
+            <dt>languages</dt><dd>English, Spanish, Hindi</dd>
+            <dt>hobbies</dt><dd>piano, guitar, wrestling, soccer, chess</dd>
+          </dl>
+          <p class="swatch" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></p>
+        </div>
+      </div>
+      <div class="prose">
+        <p>I like working with data: cleaning it up, modeling it, and turning it into something a person can actually use. Most of what I've built so far sits where machine learning meets healthcare, like a model that estimates the risk of Sjögren's Syndrome from clinical data.</p>
+        <p>Before college I spent three years volunteering in a hospital transport department and a year as a rehabilitation aide at a physical therapy clinic. In high school I started a DECA chapter and a math team, captained the robotics and wrestling teams, and testified as an expert witness in mock trial.</p>
+        <p>Away from the laptop I'm usually at a different kind of keyboard: I play piano, and guitar too. Type <a href="#life" data-run="play piano">play piano</a> to hear it.</p>
+      </div>
+    </section>
 
-                        <div>
-                            <p class="bold-text">Currently Enrolled:</p>
-                            <p class="experience-date">2025 - Present</p>
-                            <ul id="enrolled-courses">
-                                <li>Dual Enrollment Differential Equations</li>
-                                <li>AP Physics C: Electricity & Magnetism</li>
-                                <li>AP Chemistry</li>
-                                <li>AP Biology</li>
-                                <li>AP English Language</li>
-                            </ul>
-                        </div>
-                        
-                    </div>
-                </div>
+    <section id="experience" data-cmd="experience">
+      <h2>experience</h2>
+      <article class="entry">
+        <p class="when">Jul 2025 – Aug 2026</p>
+        <div>
+          <h3>Rehabilitation Aide <span class="at">@ PhysioHealth Physical Therapy</span></h3>
+          <p class="meta">Foxborough, MA</p>
+          <ul>
+            <li>Delivered care to patients recovering from injuries, illnesses, and surgeries by administering exercises, preparing patients and equipment, and monitoring patient progress and responses to therapy.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="entry">
+        <p class="when">Sep 2023 – Aug 2026</p>
+        <div>
+          <h3>Transport Department Volunteer <span class="at">@ The Miriam Hospital, Brown University Health</span></h3>
+          <p class="meta">Providence, RI · 200+ hours</p>
+          <ul>
+            <li>Volunteered every week in the transport department of Miriam Hospital, affiliated with Brown University Health.</li>
+            <li>Transported patients and clinical materials within the hospital and to and from outside facilities, collected and signed off specimens, and delivered items to their destinations.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="entry">
+        <p class="when">Jul 2023</p>
+        <div>
+          <h3>Data Analytics Intern <span class="at">@ Supy</span></h3>
+          <p class="meta">Dubai, UAE · full-time</p>
+          <ul>
+            <li>Performed data analysis using Tableau to identify trends, inefficiencies, and opportunities for improvement.</li>
+            <li>Identified performance issues in proprietary software and created onboarding and training material.</li>
+            <li>Received company recognition for extracting meaningful insights and translating them into actionable recommendations for the Operations, Sales, and Technology teams.</li>
+          </ul>
+        </div>
+      </article>
+    </section>
 
-                <div class="education-item">
-                    <p>
-                        <span class="bold-text">Harvard Summer School</span>
-                    </p>
-                    <p class="experience-date">Summer 2024</p>
-                    
-                    <h4>Completed Pre-College Courses</h4>
-                    <ul id="pre-college-courses">
-                        <li>Mathematical Elements of Artificial Intelligence</li>
-                    </ul>
-                </div>
-                
-            </div>
-        </section>
+    <section id="projects" data-cmd="projects">
+      <h2>projects</h2>
+      <article class="entry">
+        <p class="when">2024 – 2025</p>
+        <div>
+          <h3>Sjögren's Syndrome Risk Prediction</h3>
+          <p class="meta">Python · Keras · scikit-learn</p>
+          <p class="award">Yale Science and Engineering Award · 3rd place, regional science fair</p>
+          <ul>
+            <li>Developed a machine learning model that predicts the risk percentage for Sjögren's Syndrome, an autoimmune disorder that is frequently underdiagnosed in its early stages.</li>
+            <li>Assembled and preprocessed a clinical dataset, encoding symptom and lab-result features and normalizing inputs before training.</li>
+            <li>Compared multiple classifier configurations and tuned network depth and hyperparameters, validating performance with train/test splits and cross-validation.</li>
+          </ul>
+          <p class="links"><a href="https://github.com/bhatiajay/predict-sjogrens" target="_blank" rel="noopener">github.com/bhatiajay/predict-sjogrens ↗</a></p>
+        </div>
+      </article>
+      <article class="entry">
+        <p class="when">2023 – 2024</p>
+        <div>
+          <h3>Lecture Recorder &amp; Summarizer</h3>
+          <p class="meta">Python · spaCy · Google Speech Recognizer</p>
+          <p class="award">3rd place, regional science fair (2023–24)</p>
+          <ul>
+            <li>Developed an application that records class lectures and condenses them into usable study notes.</li>
+            <li>Transcribed recorded audio with Google Speech Recognizer, then applied spaCy NLP pipelines for keyword extraction and sentence ranking.</li>
+          </ul>
+          <p class="links"><a href="https://github.com/bhatiajay/lecture-summarizer" target="_blank" rel="noopener">github.com/bhatiajay/lecture-summarizer ↗</a></p>
+          <div class="v2">
+            <h4>v2 · Feather AI</h4>
+            <p>The web follow-up: records on demand in the browser and summarizes with the OpenAI API. Built with HTML, CSS and JavaScript, and designed to extend to tasks like translation.</p>
+            <p class="links"><a href="https://github.com/bhatiajay/feather-ai" target="_blank" rel="noopener">github.com/bhatiajay/feather-ai ↗</a></p>
+          </div>
+        </div>
+      </article>
+    </section>
 
-        <section id="experience">
-            <h2>Experience</h2>
-            <div class="experience-grid">
-                
-                <div class="experience-card">
-                    <h3>Rehabilitation Aide at PhysioHealth Physical Therapy</h3>
-                    <p class="experience-date">July 2025 - Present</p> 
-                    <p class="experience-date experience-metadata">6 hrs/week, 52 weeks (Grade 11 summer, Grade 12)</p> 
-                    <ul>
-                        <li>Delivering care to patients recovering from injuries, illnesses, and surgeries by administering exercises.</li>
-                        <li>Preparing patients/equipment and monitoring patient progress/responses to therapy.</li>
-                        <li>Assisted physical therapists with post-surgical and injury recovery patient care.</li>
-                        <li>Guided therapeutic exercises, prepared equipment, and documented patient progress for 20+ patients weekly.</li>
-                    </ul>
-                </div>
+    <section id="awards" data-cmd="awards">
+      <h2>awards</h2>
+      <ul class="list">
+        <li><b>1st Place</b>, CMU DSC × Databricks Datathon</li>
+        <li><b>3rd Place</b>, CMU Moneythink Finnovation Case Competition</li>
+        <li><b>Yale Science and Engineering Award</b> <span class="dim">2024–25</span></li>
+        <li><b>3rd Place</b>, Bristol Region III Science &amp; Engineering Fair <span class="dim">2023–24 and 2024–25</span></li>
+        <li><b>National Merit</b> School Recognition Award &amp; Commendation</li>
+        <li><b>Silver Medal</b> (Premio de Plata), AATSP National Spanish Exam</li>
+      </ul>
+    </section>
 
-                <div class="experience-card">
-                    <h3>Transport Volunteer at The Miriam Hospital (Brown University Health)</h3>
-                    <p class="experience-date">September 2023 - Present</p>
-                    <p class="experience-date experience-metadata">4 hrs/week, 52 weeks (Grades 11-12, 210+ hrs)</p>
-                    <ul>
-                        <li>Transported patients, specimens, and medical equipment across hospital departments and to external facilities.</li>
-                        <li>Ensured timely delivery of critical materials while maintaining patient comfort and HIPAA compliance standards.</li>
-                        <li>Volunteered in the transport department, completing over 210 hours of service.</li>
-                        <li>Assisted with patient transport and various hospital duties.</li>
-                    </ul>
-                </div>
+    <section id="education" data-cmd="education">
+      <h2>education</h2>
+      <article class="entry">
+        <p class="when">Aug 2026 – May 2030</p>
+        <div>
+          <h3>Carnegie Mellon University</h3>
+          <p class="meta">B.S. Computer Science · School of Computer Science · Pittsburgh, PA</p>
+          <h4>relevant coursework</h4>
+          <ul class="courses">
+            <li><span class="code">15-122</span> Principles of Imperative Computation</li>
+            <li><span class="code">15-151</span> Mathematical Foundations for Computer Science</li>
+            <li><span class="code">21-241</span> Matrices and Linear Transformations</li>
+            <li><span class="code">19-101</span> Introduction to Engineering and Public Policy</li>
+          </ul>
+        </div>
+      </article>
+      <article class="entry">
+        <p class="when">Sep 2022 – Jun 2026</p>
+        <div>
+          <h3>Foxborough Regional Charter School</h3>
+          <p class="meta">Foxborough, MA</p>
+        </div>
+      </article>
+      <article class="entry">
+        <p class="when">Summer 2024</p>
+        <div>
+          <h3>Harvard Pre-College Program</h3>
+          <p class="meta">Mathematical Elements of Artificial Intelligence</p>
+        </div>
+      </article>
+    </section>
 
-                <div class="experience-card">
-                    <h3>Operations Intern at Supy, Dubai, UAE</h3>
-                    <p class="experience-date">July 2023</p>
-                    <p class="experience-date experience-metadata">40 hrs/week, 4 weeks (Grade 9 summer)</p>
-                    <ul>
-                        <li>Performed data analysis using Tableau to identify trends, inefficiencies, and opportunities for improvement.</li>
-                        <li>Identified performance issues in proprietary software and created onboarding/training material.</li>
-                        <li>Received company recognition for extracting meaningful insights and translating them into actionable recommendations for Operations, Sales, and Technology teams.</li>
-                    </ul>
-                </div>
-            </div>
-        </section>
+    <section id="leadership" data-cmd="leadership">
+      <h2>leadership</h2>
+      <p class="dim note">From high school, at Foxborough Regional Charter School.</p>
+      <article class="entry">
+        <p class="when">2024 – 2026</p>
+        <div><h3>Founder &amp; President <span class="at">@ DECA chapter</span></h3>
+        <p>Started the school's DECA chapter and grew it to about 30 students competing across Massachusetts, with weekly case-study and role-play practice.</p></div>
+      </article>
+      <article class="entry">
+        <p class="when">2023 – 2026</p>
+        <div><h3>Founder &amp; Captain <span class="at">@ Math Team</span></h3>
+        <p>Formed the team, prepared students for regional and state competitions, and set up a math tutoring and mentorship program for elementary students.</p></div>
+      </article>
+      <article class="entry">
+        <p class="when">2023 – 2026</p>
+        <div><h3>Captain <span class="at">@ Robotics (FTC)</span></h3>
+        <p>Led and restructured the team, organized scrimmages with local FTC teams, founded an FLL program for elementary students, and raised $2,000 in grants.</p></div>
+      </article>
+      <article class="entry">
+        <p class="when">2023 – 2026</p>
+        <div><h3>Captain <span class="at">@ Varsity Wrestling</span></h3>
+        <p>Led a 12-member team through technical and mental preparation across 15+ interscholastic meets. Also started for varsity soccer (center back) and volleyball (defensive specialist).</p></div>
+      </article>
+      <article class="entry">
+        <p class="when">2023 – 2026</p>
+        <div><h3>Expert Witness <span class="at">@ Mock Trial</span></h3>
+        <p>Gave expert testimony on forensics. The team won the regional championship and reached the state competition for the first time in school history.</p></div>
+      </article>
+      <article class="entry">
+        <p class="when">2022 – 2026</p>
+        <div><h3>Representative <span class="at">@ Student Council</span></h3>
+        <p>Helped organize 8+ events a year, including conferences, dances and fundraisers that raised over $7,000.</p></div>
+      </article>
+    </section>
 
-        <section id="projects">
-            <h2>Projects</h2>
-            <div class="projects-grid">
-                
-                <div class="project-card">
-                    <h3>Lecture Summarizer</h3>
-                    <p class="experience-date experience-metadata">6 hrs/week, 30 weeks (Grade 9)</p>
-                    <p>Application with command line interface to record speech and then summarize it. The idea is to record lectures and summarize them for later offline use. Makes use of python library SPaCy, and Google Speech Recognizer.</p>
-                    <p class="project-link"><a href="https://github.com/bhatiajay/lecture-summarizer" target="_blank" class="bold-text"><i class="fab fa-github"></i> Project Repository</a></p>
-                </div>
-                
-                <div class="project-card">
-                    <h3>Feather AI</h3>
-                    <p class="experience-date experience-metadata">6 hrs/week, 30 weeks (Grade 10)</p>
-                    <p>Web application that allows user to record speech on demand and then summarize it. The purpose is to record lectures or any lengthy discourse and then summarize. It uses HTML, CSS, Javascript for web interface and recording on demand and it uses OpenAI API for summarization. It can be extended to perform other functions like translation. Placed 3rd in Bristol Regional Science Fair.</p>
-                    <p class="project-link"><a href="https://github.com/bhatiajay/feather-ai" target="_blank" class="bold-text"><i class="fab fa-github"></i> Project Repository</a></p>
-                </div>
+    <section id="skills" data-cmd="skills">
+      <h2>skills</h2>
+      <dl class="kv wide">
+        <dt>languages</dt><dd>Python, Java, JavaScript, HTML/CSS</dd>
+        <dt>libraries</dt><dd>Keras, scikit-learn, spaCy</dd>
+        <dt>data</dt><dd>Machine Learning, Data Analysis, Tableau</dd>
+        <dt>tools</dt><dd>Zendesk, Asana, Inventory Management, Microsoft Office, Google Workspace</dd>
+        <dt>spoken</dt><dd>English (native), Spanish (limited working), Hindi (limited working)</dd>
+      </dl>
+    </section>
 
-                <div class="project-card">
-                    <h3>Predict Sjögren's Syndrome</h3>
-                    <p class="experience-date experience-metadata">6 hrs/week, 30 weeks (Grade 11)</p>
-                    <p>Developed a machine learning model using Keras and Scikit-Learn to predict the risk percentage for Sjögren's Syndrome. Won the Yale Science and Engineering Award & placed 3rd in the Bristol regional science fair.</p>
-                    <p class="project-link"><a href="https://github.com/bhatiajay/predict-sjogrens" target="_blank" class="bold-text"><i class="fab fa-github"></i> Project Repository</a></p>
-                </div>
-            </div>
-        </section>
+    <section id="life" data-cmd="life">
+      <h2>life</h2>
+      <dl class="kv wide">
+        <dt>piano</dt><dd>from Mozart's Rondo Alla Turca to Howl's Moving Castle; piano and percussion in the school orchestra · <a href="assets/videos/playingPiano.mp4" data-run="play piano">play piano</a></dd>
+        <dt>guitar</dt><dd>acoustic, including Lecuona's Malagueña · <a href="assets/videos/playingGuitar.mp4" data-run="play guitar">play guitar</a></dd>
+        <dt>wrestling</dt><dd>varsity captain in high school · <a href="assets/videos/miaaWrestlingMeet.mp4" data-run="play wrestling">play wrestling</a></dd>
+        <dt>soccer</dt><dd>varsity center back</dd>
+        <dt>volleyball</dt><dd>varsity defensive specialist</dd>
+        <dt>also</dt><dd>chess, reading, the gym</dd>
+      </dl>
+    </section>
 
-        <section id="activities">
-            <h2>Activities</h2>
-            <div class="activities-grid">
-                
-                <div class="activity-card">
-                    <h3>Founder & President, FRCS DECA Chapter</h3>
-                    <p class="experience-date experience-metadata">6 hrs/week, 36 weeks (Grades 11,12)</p>
-                    <p>Founded/Grew Chapter to 30+ members; Organized weekly competition sessions covering case studies, Role-plays; Attended state conferences to develop leadership abilities and network with peers.</p>
-                </div>
-                
-                <div class="activity-card">
-                    <h3>Captain, Varsity Wrestling; Athlete, Varsity Soccer & Volleyball</h3>
-                    <p class="experience-date experience-metadata">10 hrs/week, 24 weeks (Grades 10, 11, 12)</p>
-                    <p>Wrestling Captain: Led 12-member team through technical training and mental preparation; coached teammates on strategy and competed in 15+ interscholastic meets. Starting Defensive Specialist in Volleyball and Starting Centerback in Soccer.</p>
-                </div>
-                
-                <div class="activity-card">
-                    <h3>Founder & President, FRCS Math Team</h3>
-                    <p class="experience-date experience-metadata">6 hrs/week, 36 weeks (Grades 10,11,12)</p>
-                    <p>Founded the team and recruited 15 members; led weekly problem-solving sessions preparing students for regional/state competition. Led events/fundraisers for charity; Establishing elementary school tutoring programs serving students in math enrichment.</p>
-                </div>
-                
-                <div class="activity-card">
-                    <h3>Captain, FRCS Robotics Team (FTC)</h3>
-                    <p class="experience-date experience-metadata">6 hrs/week, 20 weeks (Grades 10, 11, 12)</p>
-                    <p>Led 12-member team in robot design and programming; organized inter-team scrimmages with local FTC programs; Competed in FTC Robotics League; Founded FLL program for elementary students. Secured $2,000 in grants through sponsor outreach and proposal writing.</p>
-                </div>
-                
-                <div class="activity-card">
-                    <h3>Expert Witness, FRCS Mock Trial Team</h3>
-                    <p class="experience-date experience-metadata">5 hrs/week, 12 weeks (Grades 10, 11, 12)</p>
-                    <p>Mastered expert testimony on forensics. Prepared detailed witness statements and withstood rigorous cross-examination. Led team to first-ever state competition appearance after winning regional championship.</p>
-                </div>
-                
-                <div class="activity-card">
-                    <h3>Representative, FRCS Student Council</h3>
-                    <p class="experience-date experience-metadata">2 hrs/week, 36 weeks (Grades 9, 10, 11, 12)</p>
-                    <p>Organized 8+ annual school events including conferences, dances and fundraisers raising over $7k. Coordinated community service initiatives and collaborated with administration on student-driven programs and policy improvements.</p>
-                </div>
+    <section id="contact" data-cmd="contact">
+      <h2>contact</h2>
+      <dl class="kv">
+        <dt>email</dt><dd><a href="mailto:jdbhatia@andrew.cmu.edu">jdbhatia@andrew.cmu.edu</a> <button type="button" class="copy" data-copy="jdbhatia@andrew.cmu.edu">copy</button></dd>
+        <dt>github</dt><dd><a href="https://github.com/bhatiajay" target="_blank" rel="noopener">github.com/bhatiajay ↗</a></dd>
+        <dt>linkedin</dt><dd><a href="https://www.linkedin.com/in/jaybhatiaus" target="_blank" rel="noopener">linkedin.com/in/jaybhatiaus ↗</a></dd>
+        <dt>resume</dt><dd><a href="assets/files/JayBhatiaResume.pdf" target="_blank" rel="noopener">resume.pdf ↗</a></dd>
+      </dl>
+    </section>
 
-                <div class="activity-card">
-                    <h3>Member, National Science Honors Society</h3>
-                    <p class="experience-date experience-metadata">2 hrs/week, 36 weeks (Grades 10, 11, 12)</p>
-                    <p>Educated students in STEM-related areas at FRCS elementary and middle schools, providing tutoring and mentoring to foster early interest and competency in science and technology.</p>
-                </div>
-                
-                <div class="activity-card">
-                    <h3>Member, National Green Schools Society</h3>
-                    <p class="experience-date experience-metadata">2 hrs/week, 36 weeks (Grades 11, 12)</p>
-                    <p>Organized clothing drives, recycling projects, and other sustainability initiatives across the FRCS community.</p>
-                </div>
+  </div>
+</main>
 
-            </div>
-        </section>
+<nav class="tmux" aria-label="Jump to section">
+  <span class="sess">[jay]</span>
+  <div class="wins">
+    <a href="#about" data-run="about">0:about</a>
+    <a href="#experience" data-run="experience">1:experience</a>
+    <a href="#projects" data-run="projects">2:projects</a>
+    <a href="#awards" data-run="awards">3:awards</a>
+    <a href="#education" data-run="education">4:education</a>
+    <a href="#leadership" data-run="leadership">5:leadership</a>
+    <a href="#skills" data-run="skills">6:skills</a>
+    <a href="#life" data-run="life">7:life</a>
+    <a href="#contact" data-run="contact">8:contact</a>
+  </div>
+  <span class="clock" id="clock" aria-hidden="true"></span>
+</nav>
 
-        <section id="skills">
-            <h2>Skills</h2>
-            <div class="skills-grid">
-                
-                <div class="skills-card">
-                    <h3 class="bold-text">Programming & Web</h3>
-                    <ul>
-                        <li>Python</li>
-                        <li>Java</li>
-                        <li>Javascript</li>
-                        <li>HTML/CSS</li>
-                    </ul>
-                </div>
-                
-                <div class="skills-card">
-                    <h3 class="bold-text">Data Science & ML</h3>
-                    <ul>
-                        <li>Machine Learning</li>
-                        <li>Keras</li>
-                        <li>Scikit</li>
-                        <li>Data Analysis</li>
-                        <li>Tableau</li>
-                    </ul>
-                </div>
-                
-                <div class="skills-card">
-                    <h3 class="bold-text">Business & Tools</h3>
-                    <ul>
-                        <li>Shopify</li>
-                        <li>Asana</li>
-                        <li>Inventory Management</li>
-                        <li>Zendesk</li>
-                        <li>Microsoft Office Suite (Word, Excel, PowerPoint)</li>
-                        <li>Google Document Suite</li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-
-        <section id="awards">
-            <h2>Awards</h2>
-            <div class="awards-grid">
-                
-                <div class="award-card">
-                    <i class="fas fa-certificate award-icon"></i>
-                    <h3>High Honors at Foxborough Regional Charter School</h3>
-                    <p>Achieved High Honors for outstanding academic performance in Grade 9, Grade 10, and Grade 11.</p>
-                </div>
-
-                <div class="award-card">
-                    <i class="fas fa-graduation-cap award-icon"></i>
-                    <h3>AP Scholar with Distinction</h3>
-                    <p>Awarded for receiving scores of 3 or higher on five or more AP Exams, demonstrating college-level achievement.</p>
-                </div>
-                
-                <div class="award-card">
-                    <i class="fas fa-star award-icon"></i>
-                    <h3>National Merit Commendation</h3>
-                    <p>Recognized for outstanding academic promise based on high performance on the Preliminary SAT/National Merit Scholarship Qualifying Test (PSAT/NMSQT).</p>
-                </div>
-                
-                <div class="award-card">
-                    <i class="fas fa-medal award-icon"></i>
-                    <h3>National Spanish Exam Silver Medal (AATSP)</h3>
-                    <p>Awarded for outstanding achievement on the National Spanish Examinations, placing in the 85th to 94th percentile.</p>
-                </div>
-                
-                <div class="award-card">
-                    <i class="fas fa-trophy award-icon"></i>
-                    <h3>Yale Science and Engineering Award</h3>
-                    <p>Recognized for outstanding achievement and innovation in scientific research and engineering.</p>
-                </div>
-                
-                <div class="award-card">
-                    <i class="fas fa-award award-icon"></i>
-                    <h3>3rd Place, Bristol Regional Science Fair</h3>
-                    <p>Awarded for project excellence and significant scientific contribution in both 2023-2024 and 2024-2025.</p>
-                </div>
-
-                <div class="award-card">
-                    <i class="fas fa-gavel award-icon"></i>
-                    <h3>Winner, Mock Court Regional Competition</h3>
-                    <p>Awarded for outstanding performance and legal argumentation in the regional mock court competition.</p>
-                </div>
-
-                <div class="award-card">
-                    <i class="fas fa-brain award-icon"></i>
-                    <h3>High Honors - JHU CTY</h3>
-                    <p>Awarded for exceptional performance in advanced academic studies through the Johns Hopkins Center for Talented Youth program.</p>
-                </div>
-                
-            </div>
-        </section>
-
-        <section id="gallery">
-            <h2>Gallery</h2>
-            <div class="slider-container gallery-container">
-                <div class="slider-track">
-                    
-                    <div class="slide">
-                        <img src="assets/images/predictSjogrens.png" alt="Sjogrens ML Model Poster at MSEF">
-                        <div class="slide-description">
-                            <p class="bold-text">Presenting Predict Sjögren's Syndrome ML Model at State Fair</p>
-                            <p>Presenting the machine learning model designed to predict the risk percentage for Sjögren's Syndrome at the Massachusetts Science and Engineering Fair (MSEF) in 2025. My little sister Divisha visited the stand after the fair! </p>
-                        </div>
-                    </div>
-                    
-                    <div class="slide">
-                        <img src="assets/images/yaleStemAward.png" alt="Yale Science and Engineering Award Certificate">
-                        <div class="slide-description">
-                            <p class="bold-text">Receiving the Yale Science and Engineering Association Award for Predict Sjögren's Syndrome project</p>
-                            <p>Receiving Yale Science and Engineering Award for ML model that predicts risk of acquiring Sjögren's Syndrome. The project also placed 3rd in the MSEF Bristol Region.</p>
-                        </div>
-                    </div>
-                    
-                    <div class="slide">
-                        <img src="assets/images/sciFairLectureSum.png" alt="Lecture Summarizer App Presentation">
-                        <div class="slide-description">
-                            <p class="bold-text">Feather AI project secures 3rd place at Bristol Region MSEF Science Fair</p>
-                            <p>Awarded 3rd place at MSEF Bristol Regional Science Fair, for FeatherAI Web application that records and uses OpenAI to transcribe and summarize class lectures.</p>
-                        </div>
-                    </div>
-
-                    <div class="slide">
-                        <img src="assets/images/orchestraGrandel.png" alt="Performing with FRCS Music Director, Mr. Grandel">
-                        <div class="slide-description">
-                            <p class="bold-text">FRCS Orchestra Performance with Mr. Grandel</p>
-                            <p>Playing piano and percussion instruments as part of the annual school orchestra. Mr. Grandel, the music director, composes and conducts all orchestra events, guiding students through advanced pieces.</p>
-                        </div>
-                    </div>
-                    
-                    <div class="slide">
-                        <img src="assets/images/jaySoccer.png" alt="Soccer Senior Night 2025.">
-                        <div class="slide-description">
-                            <p class="bold-text">FRCS Soccer Senior Night</p>
-                            <p>At the final home game for 2025 FRCS soccer season.</p>
-                        </div>
-                    </div>
-                    <div class="slide">
-                        <img src="assets/images/fundRaiserForChurchAtFRCS.png" alt="Volunteering at a Church Fundraiser event.">
-                        <div class="slide-description">
-                            <p class="bold-text">Fundraiser for Christ the King Parish Summer Camps</p>
-                            <p>Volunteering at a fund raising event to benefit summer camps for children - Christ the King Parish, Brockton MA.</p>
-                        </div>
-                    </div>
-
-                </div>
-                <button class="prev-btn">&lt;</button>
-                <button class="next-btn">&gt;</button>
-            </div>
-        </section>
-        
-        <section id="hobbies">
-            <h2>Hobbies</h2>
-            <div class="hobbies-grid">
-                <div class="hobby-card" id="piano-card">Piano <i class="fas fa-video video-icon"></i></div>
-                <div class="hobby-card" id="guitar-card">Guitar <i class="fas fa-video video-icon"></i></div>
-                <div class="hobby-card">Fitness</div>
-                <div class="hobby-card" id="wrestling-card">Wrestling <i class="fas fa-video video-icon"></i></div>
-                <div class="hobby-card">Soccer</div>
-                <div class="hobby-card">Volleyball</div>
-                <div class="hobby-card">Chess</div>
-                <div class="hobby-card">Reading</div>
-            </div>
-            
-            <div class="video-container" id="video-player-container">
-                <video id="hobby-video-player" controls loop preload="auto"> 
-                    <source src="assets/videos/miaaWrestlingMeet.mp4" type="video/mp4">
-                    Your browser does not support the video tag.
-                </video>
-                <p id="video-caption" style="margin-top: 15px; color: var(--text-secondary); font-style: italic;">
-                    At one of inter-school wrestling meets 🤼‍♂️
-                </p>
-            </div>
-        </section>
-    </main>
-
-    <footer>
-        <p>&copy; 2025 Jay Bhatia. All Rights Reserved.</p>
-    </footer>
-
-    <script src="script.js"></script>
-
+<script src="script.js"></script>
 </body>
 </html>
